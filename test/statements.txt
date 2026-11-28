@@ -229,3 +229,12 @@ def half = total
 ==>
 
 Program(LocalVariableDeclaration(def,VariableDeclarator(Definition,AssignOp,BinaryExpression(Identifier,ArithOp,IntegerLiteral))),ExpressionStatement(MethodInvocation(SlashyString,MethodName(Identifier),ArgumentList(Identifier))))
+
+
+# Multiple assignment to existing variables
+
+(a, b) = [b, a]
+
+==>
+
+Program(ExpressionStatement(AssignmentExpression(AssignmentTargets(Identifier,Identifier),AssignOp,ListExpression(Identifier,Identifier))))

@@ -476,7 +476,16 @@ Block {
 }
 
 ExpressionStatement {
-  (expression | CommandExpression | commandAssignment) semi
+  (expression | CommandExpression | commandAssignment | multipleAssignmentExpression) semi
+}
+
+// `(a, b) = [b, a]` assigns to variables declared earlier.
+multipleAssignmentExpression[@name=AssignmentExpression] {
+  AssignmentTargets !assign "=" expression
+}
+
+AssignmentTargets {
+  "(" Identifier ("," Identifier)+ ")"
 }
 
 LabeledStatement {
