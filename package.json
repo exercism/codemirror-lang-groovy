@@ -1,6 +1,6 @@
 {
-  "name": "codemirror-lang-groovy",
-  "version": "0.1.2",
+  "name": "@exercism/codemirror-lang-groovy",
+  "version": "0.2.0",
   "description": "Groovy language support for CodeMirror 6, built on a Lezer grammar",
   "keywords": [
     "codemirror",
@@ -12,10 +12,10 @@
   "author": "Scott Murphy Heiberg",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/codeconsole/codemirror-lang-groovy.git"
+    "url": "git+https://github.com/exercism/codemirror-lang-groovy.git"
   },
-  "homepage": "https://github.com/codeconsole/codemirror-lang-groovy#readme",
-  "bugs": "https://github.com/codeconsole/codemirror-lang-groovy/issues",
+  "homepage": "https://github.com/exercism/codemirror-lang-groovy#readme",
+  "bugs": "https://github.com/exercism/codemirror-lang-groovy/issues",
   "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
@@ -37,6 +37,9 @@
     "CHANGELOG.md"
   ],
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT",
   "scripts": {
     "build": "lezer-generator src/groovy.grammar -o src/parser.js && rollup -c && node scripts/copy-types.js",
@@ -47,6 +50,7 @@
     "corpus": "node scripts/corpus.js"
   },
   "dependencies": {
+    "@codemirror/autocomplete": "^6.0.0",
     "@codemirror/language": "^6.12.4",
     "@lezer/common": "^1.5.5",
     "@lezer/highlight": "^1.2.5",

@@ -4,7 +4,9 @@ import {
   delimitedIndent, foldInside
 } from "@codemirror/language"
 
-export {parser}
+import {groovyCompletion, localCompletionSource, snippets} from "./complete.js"
+
+export {parser, groovyCompletion, localCompletionSource, snippets}
 
 /**
  * A language provider based on the Lezer Groovy parser, extended with
@@ -47,8 +49,12 @@ export const groovyLanguage = LRLanguage.define({
 })
 
 /**
- * Groovy language support.
+ * Groovy language support, with completion for keywords, snippets, the
+ * common parts of the standard library and the names declared in the file.
  */
 export function groovy() {
-  return new LanguageSupport(groovyLanguage)
+  return new LanguageSupport(groovyLanguage, [
+    groovyLanguage.data.of({autocomplete: groovyCompletion}),
+    groovyLanguage.data.of({autocomplete: localCompletionSource})
+  ])
 }

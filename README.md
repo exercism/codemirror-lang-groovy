@@ -1,4 +1,24 @@
-# codemirror-lang-groovy
+# @exercism/codemirror-lang-groovy
+
+This is Exercism's fork of
+[codemirror-lang-groovy](https://github.com/codeconsole/codemirror-lang-groovy),
+written by Scott Murphy Heiberg. Exercism uses it for Groovy in the editor on
+[exercism.org](https://exercism.org). Our changes are on the `exercism` branch,
+and the rest of this README is upstream's, apart from the sections on
+completion and the package name.
+
+The fork adds:
+
+- completion for the names declared in the file (classes, methods, fields,
+  parameters, locals, loop and closure variables, script variables and
+  imports), offered only where each name is in scope.
+- snippets for methods, classes, enums, traits, `if`, loops, `switch`, `try`
+  and closures.
+- keywords, common classes and Groovy JDK methods, with only methods offered
+  after a `.` and nothing offered inside strings or comments.
+- parsing of `(a, b) = [b, a]`, `f()(x)`, `list[0](x)`, `?.@` and `*.@`.
+
+---
 
 Groovy language support for [CodeMirror 6](https://codemirror.net/), built on a
 [Lezer](https://lezer.codemirror.net/) grammar.
@@ -16,7 +36,7 @@ real parser. The editor gets a syntax tree, which brings:
 
 ```js
 import {EditorView, basicSetup} from "codemirror"
-import {groovy} from "codemirror-lang-groovy"
+import {groovy} from "@exercism/codemirror-lang-groovy"
 
 new EditorView({
   doc: 'println "Hello, Groovy"',
@@ -30,10 +50,13 @@ The package exports:
 - `groovy()`: the `LanguageSupport` to add to an editor;
 - `groovyLanguage`: the `LRLanguage`, for use with other language tooling;
 - `parser`: the Lezer parser on its own, which works without CodeMirror.
+- `groovyCompletion`, `localCompletionSource` and `snippets`: the
+  completion that `groovy()` adds (see below).
 
-It depends only on `@codemirror/language`, `@lezer/lr`, `@lezer/highlight` and
-`@lezer/common`. When loading CodeMirror through an import map, map
-`codemirror-lang-groovy` to `dist/index.js` alongside those modules.
+It depends only on `@codemirror/language`, `@codemirror/autocomplete`,
+`@lezer/lr`, `@lezer/highlight` and `@lezer/common`. When loading CodeMirror
+through an import map, map `@exercism/codemirror-lang-groovy` to
+`dist/index.js` alongside those modules.
 
 Java and Grails applications can take it from Maven Central as a WebJar,
 `org.webjars.npm:codemirror-lang-groovy`, which serves the bundle at
@@ -42,6 +65,23 @@ Java and Grails applications can take it from Maven Central as a WebJar,
 ```groovy
 runtimeOnly "org.webjars.npm:codemirror-lang-groovy:0.1.1"
 ```
+
+## Completion
+
+`groovy()` registers two completion sources, and both are exported.
+
+- `groovyCompletion` offers keywords, snippets, common classes and global
+  functions such as `println`. After a `.`, `?.` or `*.` it offers only the
+  methods called on a value, such as `collect` and `inject`. After `@` it
+  offers common annotations such as `CompileStatic`.
+- `localCompletionSource` offers the names declared in the file. A parameter
+  is offered inside its method or closure, a local below the place that
+  declares it, a class member anywhere in its class, and a top level
+  declaration anywhere in the file. A closure with no parameters offers `it`.
+
+Neither source offers anything inside a comment or a name being declared.
+Inside a string, `localCompletionSource` completes `$name` and code in
+`${...}`.
 
 ## What it parses
 
