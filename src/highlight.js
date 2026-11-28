@@ -37,7 +37,7 @@ export const groovyHighlighting = styleTags({
   AssignOp: t.definitionOperator,
   UpdateOp: t.updateOperator,
   '".." "..<" "<.." "<..<" "*:"': t.operator,
-  '"?." "*." ".@" ".&" "::" .': t.derefOperator,
+  '"?." "*." ".@" "?.@" "*.@" ".&" "::" .': t.derefOperator,
   '"->" Asterisk "..."': t.punctuation,
   "( )": t.paren,
   "[ ]": t.squareBracket,

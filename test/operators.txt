@@ -108,3 +108,24 @@ type in [boolean, Boolean]
 ==>
 
 Program(ExpressionStatement(MethodInvocation(MethodName(Identifier),ArgumentList(StringLiteral,ClassLiteral(PrimitiveType)))),ExpressionStatement(MethodInvocation(MethodName(Identifier),ArgumentList(Identifier,ClassLiteral(ArrayType(TypeName,Dimension))))),ExpressionStatement(BinaryExpression(Identifier,in,ListExpression(ClassLiteral(PrimitiveType),Identifier))))
+
+
+# Direct field access combined with safe navigation and spread
+
+a?.@b
+a*.@b
+
+==>
+
+Program(ExpressionStatement(FieldAccess(Identifier,PropertyName)),ExpressionStatement(FieldAccess(Identifier,PropertyName)))
+
+
+# Calling the result of a call or an index
+
+f()(x)
+list[0](x)
+make()(1) { it }
+
+==>
+
+Program(ExpressionStatement(MethodInvocation(MethodInvocation(MethodName(Identifier),ArgumentList),ArgumentList(Identifier))),ExpressionStatement(MethodInvocation(ArrayAccess(Identifier,IntegerLiteral),ArgumentList(Identifier))),ExpressionStatement(MethodInvocation(MethodInvocation(MethodName(Identifier),ArgumentList),ArgumentList(IntegerLiteral),Closure(ExpressionStatement(Identifier)))))

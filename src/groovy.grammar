@@ -243,9 +243,10 @@ unqualifiedObjectCreationExpression {
   kw<"new"> TypeArguments? annotation* simpleType !new ArgumentList ClassBody?
 }
 
-// `.`, safe navigation `?.`, spread `*.` and direct field access `.@`.
+// `.`, safe navigation `?.`, spread `*.` and direct field access `.@`, which
+// combines with the other two as `?.@` and `*.@`.
 memberOp {
-  "." | "?." | "*." | ".@"
+  "." | "?." | "*." | ".@" | "?.@" | "*.@"
 }
 
 // `Trait.super.name` reaches a trait's implementation.
@@ -296,7 +297,8 @@ MethodInvocation {
   (MethodName | StringLiteral | GString |
    (baseExpression | superTarget) memberOp TypeArguments? (memberMethodName | StringLiteral | GString))
   (ArgumentList Closure* | Closure+) |
-  Closure ArgumentList
+  Closure ArgumentList |
+  (MethodInvocation | ArrayAccess) ArgumentList Closure*
 }
 
 ArgumentList {
@@ -1134,7 +1136,7 @@ commaSepTrailing<expr> { (expr ("," expr?)*)? }
   "="[@name=AssignOp]
 
   "{" "}" "(" ")" "[" "]" "." "," ";" ":" "@" "@interface"
-  "?." "*." ".@" ".&" "::" "->" ".." "..<" "<.." "<..<" "..." "*:"
+  "?." "*." ".@" "?.@" "*.@" ".&" "::" "->" ".." "..<" "<.." "<..<" "..." "*:"
 }
 
 @external propSource groovyHighlighting from "./highlight.js"
