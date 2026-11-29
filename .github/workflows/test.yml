@@ -2,7 +2,7 @@ name: Test
 
 on:
   push:
-    branches: [main]
+    branches: [exercism]
   pull_request:
 
 permissions:
@@ -10,16 +10,13 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: ['22', '24']
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: npm
-      # npm ci also runs `prepare`, which generates the parser and builds dist/
+          node-version: 24
+          registry-url: https://registry.npmjs.org
       - run: npm ci
+      - run: npm run build
       - run: npm test

@@ -5,7 +5,7 @@ This is Exercism's fork of
 written by Scott Murphy Heiberg. Exercism uses it for Groovy in the editor on
 [exercism.org](https://exercism.org). Our changes are on the `exercism` branch,
 and the rest of this README is upstream's, apart from the sections on
-completion and the package name.
+completion, installing and releasing, and the package name.
 
 The fork adds:
 
@@ -31,6 +31,12 @@ real parser. The editor gets a syntax tree, which brings:
 - syntax-aware indentation and code folding;
 - a tree that other extensions (autocompletion, linting, structural
   navigation) can build on.
+
+## Install
+
+```sh
+npm install @exercism/codemirror-lang-groovy
+```
 
 ## Usage
 
@@ -150,8 +156,8 @@ node scripts/parse.js 'println "hi"'
 serve the repository root (for example `python3 -m http.server`) and open
 `/demo/`.
 
-`.github/workflows/test.yml` runs the tests on Node 22 and 24 for every push
-to `main` and every pull request.
+`.github/workflows/test.yml` runs the tests on Node 24 for every push to
+`exercism` and every pull request.
 
 Test cases live in `test/*.txt` in Lezer's test format.
 `node scripts/fill-tests.js test/<file>.txt` fills in the expected trees from
@@ -162,20 +168,12 @@ the current parser; review every changed tree before committing it.
 1. Update `version` in `package.json` and add a `CHANGELOG.md` entry, then
    commit.
 2. Tag the commit with that version and push the tag:
-   `git tag v0.2.0 && git push origin v0.2.0`.
-3. Approve the staged version on npmjs.com, or with
-   `npm stage approve <stage-id>`. npm asks for your second factor.
+   `git tag v1.0.0 && git push origin v1.0.0`.
 
-`.github/workflows/release.yml` checks that the tag matches `package.json`,
-runs the tests and stages the version on npm. Nothing is installable until
-you approve it. Once you do, the workflow has webjars.org deploy the WebJar
-to Maven Central, where it can take an hour to appear. The workflow waits up
-to five hours for the approval; after that, re-run its `webjar` job.
-
-Publishing uses npm's trusted publishing, so no npm token is stored in the
-repository. The package's trusted publisher on npmjs.com is GitHub Actions,
-user `codeconsole`, repository `codemirror-lang-groovy`, workflow
-`release.yml`, allowed to stage releases only.
+`.github/workflows/publish.yml` checks that the tag matches `package.json`,
+builds the package, runs the tests and publishes it to npm as
+`@exercism/codemirror-lang-groovy`, with the `NPM_TOKEN` secret of the
+`exercism` organisation.
 
 ## License
 

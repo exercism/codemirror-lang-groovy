@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-groovy",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Groovy language support for CodeMirror 6, built on a Lezer grammar",
   "keywords": [
     "codemirror",
@@ -15,7 +15,9 @@
     "url": "git+https://github.com/exercism/codemirror-lang-groovy.git"
   },
   "homepage": "https://github.com/exercism/codemirror-lang-groovy#readme",
-  "bugs": "https://github.com/exercism/codemirror-lang-groovy/issues",
+  "bugs": {
+    "url": "https://github.com/exercism/codemirror-lang-groovy/issues"
+  },
   "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
