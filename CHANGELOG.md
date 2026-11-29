@@ -1,6 +1,9 @@
-## 0.2.0 (Exercism fork)
+## 1.0.0
 
-Published as `@exercism/codemirror-lang-groovy`.
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-groovy`. It adds completion of keywords, common
+classes, Groovy JDK methods, snippets and the names in scope, and parses a few
+more forms, such as `(a, b) = [b, a]` and `f()(x)`.
 
 ### New features
 
