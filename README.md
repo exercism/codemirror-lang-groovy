@@ -14,8 +14,8 @@ The fork adds:
   imports), offered only where each name is in scope.
 - snippets for methods, classes, enums, traits, `if`, loops, `switch`, `try`
   and closures.
-- keywords, common classes and Groovy JDK methods, with only methods offered
-  after a `.` and nothing offered inside strings or comments.
+- completion for keywords, common classes and Groovy JDK methods. After a `.`
+  it offers only methods. Inside strings and comments it offers nothing.
 - parsing of `(a, b) = [b, a]`, `f()(x)`, `list[0](x)`, `?.@` and `*.@`.
 
 ---
