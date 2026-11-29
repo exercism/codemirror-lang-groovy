@@ -170,10 +170,10 @@ the current parser; review every changed tree before committing it.
 2. Tag the commit with that version and push the tag:
    `git tag v1.0.0 && git push origin v1.0.0`.
 
-`.github/workflows/publish.yml` checks that the tag matches `package.json`,
-builds the package, runs the tests and publishes it to npm as
-`@exercism/codemirror-lang-groovy`, with the `NPM_TOKEN` secret of the
-`exercism` organisation.
+Pushing the tag starts `.github/workflows/publish.yml`. The workflow checks that the tag
+matches `package.json`, builds the package and runs the tests. It then publishes the package
+to npm as `@exercism/codemirror-lang-groovy`, using the `exercism` organisation's `NPM_TOKEN`
+secret.
 
 ## License
 
